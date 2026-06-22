@@ -1,0 +1,3 @@
+127.0.0.1 - - [22/Jun/2026 11:16:04] "POST /api/applications HTTP/1.1" 201 -
+127.0.0.1 - - [22/Jun/2026 11:16:04] "POST /api/applications/app_1782108964/approve HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jun/2026 11:16:04] "GET /api/audit?application_id=app_1782108964 HTTP/1.1" 200 -

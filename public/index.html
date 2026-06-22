@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Микроқаржылық API платформасы</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">FinTech бағдарламалық инженериясы</p>
+        <h1>Микроқаржылық API платформасы</h1>
+      </div>
+      <button id="refreshBtn" class="icon-btn" title="Деректерді жаңарту">Жаңарту</button>
+    </header>
+
+    <main>
+      <section class="metrics" id="metrics"></section>
+
+      <section class="workspace">
+        <form id="applicationForm" class="panel form-panel">
+          <div class="panel-header">
+            <h2>Кредиттік өтінім</h2>
+            <span>Сыртқы API арқылы қабылдау</span>
+          </div>
+          <label>Клиент аты-жөні<input name="full_name" value="Нұрлан API Клиент" required></label>
+          <label>Туған күні<input name="birth_date" type="date" value="1994-05-17" required></label>
+          <label>Өңір<input name="region" value="Алматы" required></label>
+          <label>Телефон<input name="phone" value="+77015550101" required></label>
+          <div class="two-col">
+            <label>Өнім<select name="product_id" id="productSelect"></select></label>
+            <label>Сұралған сома<input name="requested_amount" type="number" value="420000" min="10000" required></label>
+          </div>
+          <div class="two-col">
+            <label>БКИ скорингі<input name="credit_score" type="number" value="720" min="300" max="850" required></label>
+            <label>IP тәуекелі<select name="ip_risk_level"><option value="low">төмен</option><option value="medium">орташа</option><option value="high">жоғары</option></select></label>
+          </div>
+          <div class="two-col">
+            <label>Белсенді қарыздар<input name="active_debts_count" type="number" value="0" min="0"></label>
+            <label>Құрылғы сәйкестігі<select name="device_match"><option value="true">иә</option><option value="false">жоқ</option></select></label>
+          </div>
+          <button type="submit">Өтінімді жіберу</button>
+          <p class="form-result" id="formResult"></p>
+        </form>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Өтінімдер</h2>
+            <span>Валидация, мақұлдау, лимиттер</span>
+          </div>
+          <form id="applicationSearchForm" class="search-form">
+            <div class="two-col">
+              <label>Өтінім ID<input name="application_id" value="app_9901" placeholder="Мысалы: app_9901" required></label>
+              <label>&nbsp;<button type="submit">ID бойынша іздеу</button></label>
+            </div>
+          </form>
+          <div id="applicationSearchResult"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th><th>Клиент</th><th>Өнім</th><th>Сома</th><th>Скоринг</th><th>Мәртебе</th><th></th>
+                </tr>
+              </thead>
+              <tbody id="applicationsTable"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section class="grid">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Сағаттық өтінім саны</h2>
+            <span>Бағандық график</span>
+          </div>
+          <canvas id="barChart" width="560" height="250"></canvas>
+        </section>
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Скорингтен бас тарту пайызы</h2>
+            <span>Сызықтық график</span>
+          </div>
+          <canvas id="lineChart" width="560" height="250"></canvas>
+        </section>
+      </section>
+
+      <section class="grid">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Фрод-мониторинг</h2>
+            <span>Өңір бойынша стандартты ауытқу</span>
+          </div>
+          <div id="anomalies" class="list"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Audit JSON жазбалары</h2>
+            <span>MongoDB кірістірілген JSON моделі</span>
+          </div>
+          <pre id="auditPayloads"></pre>
+        </section>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Explain Plan профильдеу</h2>
+          <span>Индекстелген скоринг іздеуі және индекстелмеген IP тәуекелі</span>
+        </div>
+        <form id="profileSearchForm" class="search-form">
+          <div class="two-col">
+            <label>Минимум скоринг<input name="min_score" type="number" value="700" min="300" max="850"></label>
+            <label>Максимум скоринг<input name="max_score" type="number" value="850" min="300" max="850"></label>
+          </div>
+          <div class="two-col">
+            <label>IP тәуекелі<select name="ip_risk_level"><option value="low">төмен</option><option value="medium">орташа</option><option value="high">жоғары</option></select></label>
+            <label>&nbsp;<button type="submit">Іздеу және салыстыру</button></label>
+          </div>
+        </form>
+        <div id="profile" class="profile-grid"></div>
+        <div id="profileSearchResult"></div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
